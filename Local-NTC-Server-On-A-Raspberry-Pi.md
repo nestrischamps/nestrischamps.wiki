@@ -100,7 +100,7 @@ export const peerServerOptions = {
 };
 ```
 16. activate the services:
-```
+```bash
 sudo systemctl daemon-reload
 sudo systemctl enable postgresql
 sudo systemctl enable nestrischamps
