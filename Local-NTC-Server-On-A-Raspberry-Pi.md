@@ -17,9 +17,9 @@ Instructions should work for mac, and possibly linux
 4. Boot up the Raspberry Pi from the SD card
 5. Connect the Raspberry Pi to the router, make sure your computer is also connected to the router
 5. Open a terminal from your computer, and ssh into the raspberry Pi
-```
-ssh yobi@nestrischamps.local
 ```bash
+ssh yobi@nestrischamps.local
+```
 6. set up NesTrisChamps on the server by executing the following commands:
 ```bash
 sudo apt update
