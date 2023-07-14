@@ -34,7 +34,6 @@ sudo apt upgrade
 sudo apt install git build-essential vim zsh  
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt install postgresql
 sudo su postgres
 psql
@@ -52,6 +51,8 @@ git clone https://github.com/timotheeg/nestrischamps.git
 cd nestrischamps
 mkdir -p logs
 echo "DATABASE_URL=postgres://nestrischamps:nestrischamps@localhost:5432/nestrischamps?sslmode=disable" > .env
+
+curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt install nodejs
 npm install
 sudo npm install peer -g
