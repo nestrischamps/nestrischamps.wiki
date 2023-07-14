@@ -50,7 +50,8 @@ mkdir -p src
 cd src
 git clone https://github.com/timotheeg/nestrischamps.git
 cd nestrischamps
-echo "DATABASE_URL=postgres://localhost:5432/nestrischamps" > .env
+mkdir -p logs
+echo "DATABASE_URL=postgres://localhost:5432/nestrischamps?sslmode=disable" > .env
 npm install
 sudo npm install peer -g
 ```
