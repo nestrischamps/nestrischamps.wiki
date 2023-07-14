@@ -92,8 +92,7 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
-14. In the router, set a static IP to the PI by MAC address
-15. edit the file `/public/views/constants.js` to set the peerjs connection details
+14. edit the file `/public/views/constants.js` to set the peerjs connection details
 ```javascript
 export const peerServerOptions = {
 	host: 'nestrischamps.local',
@@ -102,7 +101,7 @@ export const peerServerOptions = {
 	secure: false,
 };
 ```
-16. activate the services:
+15. activate the services:
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable postgresql
@@ -112,6 +111,11 @@ sudo systemctl restart peerjs
 sudo systemctl enable peerjs
 sudo systemctl daemon-reload
 ```
+16. reboot the raspberry pi
+```bash
+sudo shutdown -r now
+```
+17. test local server by loading [http://nestrischamps.local:5000/](http://nestrischamps.local:5000/)
 
 
 
