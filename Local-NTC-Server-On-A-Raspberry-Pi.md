@@ -103,10 +103,10 @@ export const peerServerOptions = {
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable postgresql
-sudo systemctl enable nestrischamps
 sudo systemctl restart nestrischamps
-sudo systemctl enable peerjs
+sudo systemctl enable nestrischamps
 sudo systemctl restart peerjs
+sudo systemctl enable peerjs
 sudo systemctl daemon-reload
 ```
 
