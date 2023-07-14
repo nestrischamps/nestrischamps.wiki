@@ -54,8 +54,41 @@ echo "DATABASE_URL=postgres://localhost:5432/nestrischamps" > .env
 npm install
 sudo npm install peer -g
 ```
-12. Create service file for nestrischamps (``)
-13. Create service file for peerjs (``)
+
+12. Create service file for nestrischamps (`/etc/systemd/system/nestrischamps.service`) with following content
+```
+[Unit]
+Description=NesTrisChamps Service
+Requires=postgresql.service
+
+[Service]
+User=yobi
+Type=simple
+Environment="DATABASE_URL=postgres://nestrischamps:nestrischamps@localhost/nestrischamps?sslmode=disable"
+Environment=FF_SAVE_GAME_FRAMES=0
+WorkingDirectory=/home/yobi/src/nestrischamps
+ExecStart=/usr/bin/node /home/yobi/src/nestrischamps/server.js
+StandardOutput=file:/home/yobi/src/nestrischamps/logs/stdouterr.log
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+13. Create service file for peerjs (`/etc/systemd/system/peerjs.service`) with following content
+```
+[Unit]
+Description=PeerJS Service
+
+[Service]
+User=yobi
+Type=simple
+ExecStart=/usr/bin/peerjs --port 9000 --key peerjs --path /
+StandardOutput=file:/home/yobi/src/nestrischamps/logs/peerjs.log
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
 14. In the router, set a static IP to the PI by MAC address
 15. edit the file `/public/views/constants.js` to set the peerjs connection details
 ```javascript
@@ -66,6 +99,16 @@ export const peerServerOptions = {
 	secure: false,
 };
 ```
+16. activate the 2 services:
+```
+systemctl daemon-reload
+systemctl enable nestrischamps
+systemctl restart nestrischamps
+systemctl enable peerjs
+systemctl restart peerjs
+
+```
+
 
 
 
