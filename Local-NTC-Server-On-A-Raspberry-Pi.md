@@ -17,7 +17,7 @@ Instructions should work for mac, and possibly linux
 
 4. Connect the Raspberry Pi to the router, make sure your computer is also connected to the router
 5. Boot up the Raspberry Pi from the SD card
-6. Log in to your router admin page (typically by visiting [http://192.168.0.1](http://192.168.0.1)
+6. Log in to your router admin page (typically by visiting [http://192.168.0.1](http://192.168.0.1))
 7. (recommended) set up a local network address that will not conflict with the outbound network (e.g. `192.168.6.1`)
 ![image](https://github.com/timotheeg/nestrischamps/assets/935223/d781f517-21b5-4a2a-b481-9a017161b087)
 8. Write down the IP of the rPi, and set up address reservation for it.
