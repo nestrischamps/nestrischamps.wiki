@@ -2,6 +2,7 @@ Preparing a RaspBerry Pi NesTrisChamps server for local setup
 
 Instructions should work for mac, and possibly linux
 
+
 1. Get a 32GB SD card
 2. Install Raspberry Pi OS by downloading the Raspberry Pi imager [here](https://www.raspberrypi.com/software/)
 ![image](https://github.com/timotheeg/nestrischamps/assets/935223/9a597986-b1f6-42ac-8b86-9c8246efd11a)
@@ -16,11 +17,17 @@ Instructions should work for mac, and possibly linux
 
 4. Boot up the Raspberry Pi from the SD card
 5. Connect the Raspberry Pi to the router, make sure your computer is also connected to the router
-5. Open a terminal from your computer, and ssh into the raspberry Pi
+6. Log in to your router admin page (typically by visiting [http://192.168.0.1](http://192.168.0.1)
+7. (recommended) set up a local network mask that will not conflict with the outbound network
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/d781f517-21b5-4a2a-b481-9a017161b087)
+8. Write down the IP of the rPi, and set up address reservation for it.
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/139ac994-a0f1-4907-ab79-ceaaafc80b87)
+9. Reboot the Raspberry Pi
+10. Open a terminal from your computer, and ssh into the raspberry Pi
 ```bash
 ssh yobi@nestrischamps.local
 ```
-6. set up NesTrisChamps on the server by executing the following commands:
+11. set up NesTrisChamps on the server by executing the following commands:
 ```bash
 sudo apt update
 sudo apt upgrade
@@ -47,10 +54,10 @@ echo "DATABASE_URL=postgres://localhost:5432/nestrischamps" > .env
 npm install
 sudo npm install peer -g
 ```
-7. Create service file for nestrischamps (``)
-8. Create service file for peerjs (``)
-9. In the router, set a static IP to the PI by MAC address
-10. edit the file `/public/views/constants.js` to set the peerjs connection details
+12. Create service file for nestrischamps (``)
+13. Create service file for peerjs (``)
+14. In the router, set a static IP to the PI by MAC address
+15. edit the file `/public/views/constants.js` to set the peerjs connection details
 ```javascript
 export const peerServerOptions = {
 	host: '<YOUR_RPI_IP_ADDRESS>',
