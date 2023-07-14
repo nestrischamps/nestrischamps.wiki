@@ -19,9 +19,9 @@ Instructions should work for mac, and possibly linux
 5. Open a terminal from your computer, and ssh into the raspberry Pi
 ```
 ssh yobi@nestrischamps.local
-```
+```bash
 6. set up NesTrisChamps on the server by executing the following commands:
-```
+```bash
 sudo apt update
 sudo apt upgrade
 sudo apt install git zsh 
@@ -51,7 +51,7 @@ sudo npm install peer -g
 8. Create service file for peerjs (``)
 9. In the router, set a static IP to the PI by MAC address
 10. edit the file `/public/views/constants.js` to set the peerjs connection details
-```
+```javascript
 export const peerServerOptions = {
 	host: '<YOUR_RPI_IP_ADDRESS>',
 	path: '/',
