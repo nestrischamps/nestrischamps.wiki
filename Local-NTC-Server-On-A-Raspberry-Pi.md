@@ -99,14 +99,15 @@ export const peerServerOptions = {
 	secure: false,
 };
 ```
-16. activate the 2 services:
+16. activate the services:
 ```
-systemctl daemon-reload
-systemctl enable nestrischamps
-systemctl restart nestrischamps
-systemctl enable peerjs
-systemctl restart peerjs
-
+sudo systemctl daemon-reload
+sudo systemctl enable postgresql
+sudo systemctl enable nestrischamps
+sudo systemctl restart nestrischamps
+sudo systemctl enable peerjs
+sudo systemctl restart peerjs
+sudo systemctl daemon-reload
 ```
 
 
