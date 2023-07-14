@@ -31,12 +31,11 @@ ssh yobi@nestrischamps.local
 ```bash
 sudo apt update
 sudo apt upgrade
-sudo apt install git zsh 
+sudo apt install git build-essential zsh  
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
 curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt install build-essential nodejs postgresql
-
+sudo apt install postgresql
 sudo su postgres
 psql
 CREATE DATABASE nestrischamps;
@@ -52,6 +51,7 @@ git clone https://github.com/timotheeg/nestrischamps.git
 cd nestrischamps
 mkdir -p logs
 echo "DATABASE_URL=postgres://localhost:5432/nestrischamps?sslmode=disable" > .env
+sudo apt install nodejs
 npm install
 sudo npm install peer -g
 ```
