@@ -56,10 +56,8 @@ curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt install nodejs
 npm install
 sudo npm install peer -g
-```
 
-12. Create service file for nestrischamps (`/etc/systemd/system/nestrischamps.service`) with following content
-```
+sudo tee /etc/systemd/system/nestrischamps.service > /dev/null << EOF
 [Unit]
 Description=NesTrisChamps Service
 Requires=postgresql.service
@@ -76,9 +74,9 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
-```
-13. Create service file for peerjs (`/etc/systemd/system/peerjs.service`) with following content
-```
+EOF
+
+sudo tee /etc/systemd/system/peerjs.service > /dev/null << EOF
 [Unit]
 Description=PeerJS Service
 
@@ -91,8 +89,9 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
+EOF
 ```
-14. edit the file `/public/views/constants.js` to set the peerjs connection details
+12. edit the file `/public/views/constants.js` to set the peerjs connection details
 ```javascript
 export const peerServerOptions = {
 	host: 'nestrischamps.local',
@@ -101,7 +100,7 @@ export const peerServerOptions = {
 	secure: false,
 };
 ```
-15. activate the services:
+13. activate the services:
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable postgresql
@@ -111,11 +110,11 @@ sudo systemctl restart peerjs
 sudo systemctl enable peerjs
 sudo systemctl daemon-reload
 ```
-16. reboot the raspberry pi
+14. reboot the raspberry pi
 ```bash
 sudo shutdown -r now
 ```
-17. test local server by loading [http://nestrischamps.local:5000/](http://nestrischamps.local:5000/)
+15. test local server by loading [http://nestrischamps.local:5000/](http://nestrischamps.local:5000/)
 
 
 
