@@ -95,7 +95,7 @@ WantedBy=multi-user.target
 15. edit the file `/public/views/constants.js` to set the peerjs connection details
 ```javascript
 export const peerServerOptions = {
-	host: '<YOUR_RPI_IP_ADDRESS>',
+	host: 'nestrischamps.local',
 	path: '/',
 	port: 9000,
 	secure: false,
