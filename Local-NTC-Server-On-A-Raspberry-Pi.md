@@ -31,7 +31,7 @@ Instructions should work for mac, and possibly linux
 ssh yobi@nestrischamps.local
 ```
 
-11. set up NesTrisChamps on the server by executing the following commands to install zsh
+11. set up NesTrisChamps on the server by executing the following commands to install ZSH
 ```bash
 sudo apt update
 sudo apt upgrade
@@ -39,7 +39,7 @@ sudo apt install -y git build-essential vim zsh postgresql
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
-12. At the ZSH prompt, login as postgres user
+12. At the ZSH prompt, login as `postgres` user
 ```bash
 sudo su postgres
 ```
@@ -49,7 +49,7 @@ sudo su postgres
 echo "CREATE USER nestrischamps with encrypted password 'nestrischamps'; CREATE DATABASE nestrischamps with owner=nestrischamps;" | psql
 ```
 
-14. logout from user [postgres
+14. logout from user `postgres`
 ```bash
 exit
 ```
