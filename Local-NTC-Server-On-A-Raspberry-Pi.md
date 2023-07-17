@@ -50,7 +50,7 @@ exit
 ```bash
 DB_URL="postgres://nestrischamps:nestrischamps@localhost:5432/nestrischamps?sslmode=disable"
 
-curl -q https://raw.githubusercontent.com/timotheeg/nestrischamps/main/setup/db.sql | psql "${DB_URL}"
+curl -q "https://raw.githubusercontent.com/timotheeg/nestrischamps/main/setup/db.sql" | psql "${DB_URL}"
 
 mkdir -p src
 cd src
