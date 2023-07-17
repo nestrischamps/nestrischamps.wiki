@@ -43,6 +43,7 @@ sudo su postgres
 echo "CREATE USER nestrischamps with encrypted password 'nestrischamps'; CREATE DATABASE nestrischamps with owner=nestrischamps;" | psql
 ```
 14. logout from user [postgres
+```bash
 exit
 ```
 15. complete install
