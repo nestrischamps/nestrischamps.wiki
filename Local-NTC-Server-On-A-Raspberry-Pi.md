@@ -21,7 +21,7 @@ Instructions should work for mac, and possibly linux
 7. (recommended) set up a local network address that will not conflict with the outer network (e.g. use `192.168.6.1`)
 ![image](https://github.com/timotheeg/nestrischamps/assets/935223/697fb413-71c7-443c-a313-2d9315fa85fa)
 
-8. Write down the IP of the rPi, and set up address reservation for it.
+8. Set up address reservation for it the Raspberry Pi (e.g. `192.168.6.12`)
 ![image](https://github.com/timotheeg/nestrischamps/assets/935223/139ac994-a0f1-4907-ab79-ceaaafc80b87)
 
 9. Reboot the Raspberry Pi
