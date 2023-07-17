@@ -27,33 +27,39 @@ Instructions should work for mac, and possibly linux
 ```bash
 ssh yobi@nestrischamps.local
 ```
-11. set up NesTrisChamps on the server by executing the following commands:
+11. set up NesTrisChamps on the server by executing the following commands to install zsh
 ```bash
 sudo apt update
 sudo apt upgrade
-sudo apt install git build-essential vim zsh  
+sudo apt install -y git build-essential vim zsh postgresql
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-
-sudo apt install postgresql
+```
+12. At the ZSH prompt, login as postgres user
+```bash
 sudo su postgres
-psql
-CREATE USER nestrischamps with encrypted password 'nestrischamps';
-CREATE DATABASE nestrischamps with owner=nestrischamps;
+```
+13. Create the nestrischamps DB
+```bash
+echo "CREATE USER nestrischamps with encrypted password 'nestrischamps'; CREATE DATABASE nestrischamps with owner=nestrischamps;" | psql
+```
+14. logout from user [postgres
 exit
-psql -h localhost -U nestrischamps nestrischamps
-# copy the setup sql and paste at the db prompt. https://github.com/timotheeg/nestrischamps/blob/main/setup/db.sql
-exit # exits postgres
-exit # exits su postgres
+```
+15. complete install
+```bash
+DB_URL="postgres://nestrischamps:nestrischamps@localhost:5432/nestrischamps?sslmode=disable"
+
+curl -q https://raw.githubusercontent.com/timotheeg/nestrischamps/main/setup/db.sql | psql "${DB_URL}"
 
 mkdir -p src
 cd src
 git clone https://github.com/timotheeg/nestrischamps.git
 cd nestrischamps
 mkdir -p logs
-echo "DATABASE_URL=postgres://nestrischamps:nestrischamps@localhost:5432/nestrischamps?sslmode=disable" > .env
+echo "DATABASE_URL=${DB_URL}" > .env
 
 curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt install nodejs
+sudo apt install -y nodejs
 npm install
 sudo npm install peer -g
 
@@ -91,7 +97,7 @@ Restart=always
 WantedBy=multi-user.target
 EOF
 ```
-12. edit the file `/public/views/constants.js` to set the peerjs connection details
+16. edit the file `public/views/constants.js` to set the peerjs connection details
 ```javascript
 export const peerServerOptions = {
 	host: 'nestrischamps.local',
@@ -100,7 +106,7 @@ export const peerServerOptions = {
 	secure: false,
 };
 ```
-13. activate the services:
+17. activate the services:
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable postgresql
@@ -110,11 +116,11 @@ sudo systemctl restart peerjs
 sudo systemctl enable peerjs
 sudo systemctl daemon-reload
 ```
-14. reboot the raspberry pi
+18. reboot the raspberry pi
 ```bash
 sudo shutdown -r now
 ```
-15. test local server by loading [http://nestrischamps.local:5000/](http://nestrischamps.local:5000/)
+19. test local server by loading [http://nestrischamps.local:5000/](http://nestrischamps.local:5000/)
 
 
 
