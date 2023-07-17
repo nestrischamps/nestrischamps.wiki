@@ -19,14 +19,18 @@ Instructions should work for mac, and possibly linux
 5. Boot up the Raspberry Pi from the SD card
 6. Log in to your router admin page (typically by visiting [http://192.168.0.1](http://192.168.0.1))
 7. (recommended) set up a local network address that will not conflict with the outer network (e.g. use `192.168.6.1`)
-![image](https://github.com/timotheeg/nestrischamps/assets/935223/d781f517-21b5-4a2a-b481-9a017161b087)
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/697fb413-71c7-443c-a313-2d9315fa85fa)
+
 8. Write down the IP of the rPi, and set up address reservation for it.
 ![image](https://github.com/timotheeg/nestrischamps/assets/935223/139ac994-a0f1-4907-ab79-ceaaafc80b87)
+
 9. Reboot the Raspberry Pi
+
 10. Open a terminal from your computer, and ssh into the raspberry Pi
 ```bash
 ssh yobi@nestrischamps.local
 ```
+
 11. set up NesTrisChamps on the server by executing the following commands to install zsh
 ```bash
 sudo apt update
@@ -34,18 +38,22 @@ sudo apt upgrade
 sudo apt install -y git build-essential vim zsh postgresql
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
+
 12. At the ZSH prompt, login as postgres user
 ```bash
 sudo su postgres
 ```
+
 13. Create the nestrischamps DB
 ```bash
 echo "CREATE USER nestrischamps with encrypted password 'nestrischamps'; CREATE DATABASE nestrischamps with owner=nestrischamps;" | psql
 ```
+
 14. logout from user [postgres
 ```bash
 exit
 ```
+
 15. complete install
 ```bash
 DB_URL="postgres://nestrischamps:nestrischamps@localhost:5432/nestrischamps?sslmode=disable"
@@ -98,6 +106,7 @@ Restart=always
 WantedBy=multi-user.target
 EOF
 ```
+
 16. edit the file `public/views/constants.js` to set the peerjs connection details
 ```javascript
 export const peerServerOptions = {
@@ -107,6 +116,7 @@ export const peerServerOptions = {
 	secure: false,
 };
 ```
+
 17. activate the services:
 ```bash
 sudo systemctl daemon-reload
@@ -117,10 +127,12 @@ sudo systemctl restart peerjs
 sudo systemctl enable peerjs
 sudo systemctl daemon-reload
 ```
+
 18. reboot the raspberry pi
 ```bash
 sudo shutdown -r now
 ```
+
 19. test local server by loading [http://nestrischamps.local:5000/](http://nestrischamps.local:5000/)
 
 
