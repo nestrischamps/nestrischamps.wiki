@@ -34,28 +34,15 @@ ssh yobi@nestrischamps.local
 11. set up NesTrisChamps on the server by executing the following commands to install ZSH
 ```bash
 sudo apt update
-sudo apt upgrade
+sudo apt upgrade -y
 sudo apt install -y git build-essential vim zsh postgresql
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
-12. At the ZSH prompt, login as `postgres` user
+12. run install script
 ```bash
-sudo su postgres
-```
+echo "CREATE USER nestrischamps with encrypted password 'nestrischamps'; CREATE DATABASE nestrischamps with owner=nestrischamps;" | sudo -u postgres psql
 
-13. Create the nestrischamps DB
-```bash
-echo "CREATE USER nestrischamps with encrypted password 'nestrischamps'; CREATE DATABASE nestrischamps with owner=nestrischamps;" | psql
-```
-
-14. logout from user `postgres`
-```bash
-exit
-```
-
-15. complete install
-```bash
 DB_URL="postgres://nestrischamps:nestrischamps@localhost:5432/nestrischamps?sslmode=disable"
 
 curl -q "https://raw.githubusercontent.com/timotheeg/nestrischamps/main/setup/db.sql" | psql "${DB_URL}"
@@ -107,7 +94,7 @@ WantedBy=multi-user.target
 EOF
 ```
 
-16. edit the file `public/views/constants.js` to set the peerjs connection details
+13. edit the file `public/views/constants.js` to set the peerjs connection details
 ```javascript
 export const peerServerOptions = {
 	host: 'nestrischamps.local',
@@ -117,7 +104,7 @@ export const peerServerOptions = {
 };
 ```
 
-17. activate the services:
+14. activate the services:
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable postgresql
@@ -128,12 +115,12 @@ sudo systemctl enable peerjs
 sudo systemctl daemon-reload
 ```
 
-18. reboot the raspberry pi
+15. reboot the raspberry pi
 ```bash
 sudo shutdown -r now
 ```
 
-19. test local server by loading [http://nestrischamps.local:5000/](http://nestrischamps.local:5000/)
+16. test local server by loading [http://nestrischamps.local:5000/](http://nestrischamps.local:5000/)
 
 
 
