@@ -23,4 +23,13 @@ curl -L CSV_URL > users.csv
 ```bash
 node insert_local_users.js users.csv 
 ```
-9. go the admin page for your user http://nestrischamps.local:5000/room/admin, you can now select a user in the secondary drop down.
+9. go the admin page for your user http://nestrischamps.local:5000/room/admin, you can now select a user in the secondary drop down. Selecting a user will populate the name, country, avatar, and set up the profile card
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/fb4dc0e7-8ff2-49ac-aeaf-be311a503886)
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/9709f1d1-6f84-4cf2-93f2-11ffd026dcf5)
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/af6e9860-0b14-4506-8a10-03868920d02a)
+
+
+
+
+
+
