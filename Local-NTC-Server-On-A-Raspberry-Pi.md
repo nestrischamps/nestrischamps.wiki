@@ -59,7 +59,7 @@ sudo apt install -y nodejs
 npm install
 sudo npm install peer -g
 
-gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: false,"){print; f=1}' public/views/constants.js | head
+gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: false,"){print; f=1}' public/views/constants.js
 
 sudo tee /etc/systemd/system/nestrischamps.service > /dev/null << EOF
 [Unit]
