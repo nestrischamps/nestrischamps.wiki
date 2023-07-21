@@ -67,7 +67,7 @@ Requires=postgresql.service
 [Service]
 User=yobi
 Type=simple
-Environment="DATABASE_URL=postgres://nestrischamps:nestrischamps@localhost/nestrischamps?sslmode=disable"
+Environment="DATABASE_URL=${DB_URL}"
 Environment=FF_SAVE_GAME_FRAMES=0
 WorkingDirectory=/home/yobi/src/nestrischamps
 ExecStart=/usr/bin/node /home/yobi/src/nestrischamps/server.js
