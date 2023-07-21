@@ -35,7 +35,7 @@ ssh yobi@nestrischamps.local
 ```bash
 sudo apt update
 sudo apt upgrade -y
-sudo apt install -y git build-essential vim zsh postgresql
+sudo apt install -y git build-essential vim zsh gawk postgresql
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
@@ -58,6 +58,8 @@ curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt install -y nodejs
 npm install
 sudo npm install peer -g
+
+gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: false,"){print; f=1}' public/views/constants.js | head
 
 sudo tee /etc/systemd/system/nestrischamps.service > /dev/null << EOF
 [Unit]
@@ -92,20 +94,7 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 EOF
-```
 
-13. edit the file `public/views/constants.js` to set the peerjs connection details
-```javascript
-export const peerServerOptions = {
-	host: 'nestrischamps.local',
-	path: '/',
-	port: 9000,
-	secure: false,
-};
-```
-
-14. activate the services:
-```bash
 sudo systemctl daemon-reload
 sudo systemctl enable postgresql
 sudo systemctl restart nestrischamps
@@ -115,12 +104,8 @@ sudo systemctl enable peerjs
 sudo systemctl daemon-reload
 ```
 
-15. reboot the raspberry pi
-```bash
-sudo shutdown -r now
-```
+13. test local server by loading [http://nestrischamps.local:5000/](http://nestrischamps.local:5000/)
 
-16. test local server by loading [http://nestrischamps.local:5000/](http://nestrischamps.local:5000/)
 
 
 
