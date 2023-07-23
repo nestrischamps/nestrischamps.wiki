@@ -32,8 +32,9 @@ curl -q "https://raw.githubusercontent.com/timotheeg/nestrischamps/main/setup/db
 6. Load the url [chrome://flags](chrome://flags) in chrome
 7 locate the setting `Insecure origins treated as secure`, enable it and set the following content into it:
 ```
-http://localhost:5000,http://localhost:9000
+http://localhost:5000,http://localhost:9000,http://nestrischamps.local:5000,http://nestrischamps.local:9000
 ```
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/065e0991-e000-416b-bbee-d973f8671849)
 let chrome restart
 8. open a competition view for player 1 [http://localhost:5000/view/ctwc23/PLAYER1](http://localhost:5000/view/ctwc23/PLAYER1). **Make sure you click in the page after it is loaded!** (that is to activate media playback)
 9. In a separate chrome window load the producer [http://localhost:5000/room/u/player1/producer](http://localhost:5000/room/u/player1/producer). Log in as player 1, start the calibration.
