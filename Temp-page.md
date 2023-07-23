@@ -25,5 +25,6 @@ EOF
 
 sudo systemctl daemon-reload
 sudo systemctl restart peerjs
+sudo systemctl restart nestrischamps
 ```
 
