@@ -9,6 +9,7 @@ brew update
 brew install nvm zsh vim git postgres gawk
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 nvm install 18.17
+
 mkdir -p src
 cd src
 git clone https://github.com/timotheeg/nestrischamps.git
