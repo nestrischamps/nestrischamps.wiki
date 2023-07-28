@@ -52,6 +52,7 @@ cd src
 git clone https://github.com/timotheeg/nestrischamps.git
 cd nestrischamps
 mkdir -p logs
+git checkout local_https
 echo "DATABASE_URL=${DB_URL}" > .env
 
 curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
@@ -105,9 +106,12 @@ sudo systemctl enable nestrischamps
 sudo systemctl restart peerjs
 sudo systemctl enable peerjs
 sudo systemctl daemon-reload
+
+sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port 5080
+sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 443 -j REDIRECT --to-port 5443
 ```
 
-13. test local server by loading [http://nestrischamps.local:5000/](http://nestrischamps.local:5000/)
+13. test local server by loading [https://nestrischamps.local/](https://nestrischamps.local/)
 
 
 
