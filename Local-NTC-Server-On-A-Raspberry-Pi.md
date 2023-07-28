@@ -60,7 +60,7 @@ sudo apt install -y nodejs
 npm install
 sudo npm install peer -g
 
-gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: false,"){print; f=1}' public/views/constants.js
+gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: true,"){print; f=1}' public/views/constants.js
 
 export SESSION_SECRET=$(echo "console.log(require('ulid').ulid())" | node)
 
@@ -91,7 +91,7 @@ Description=PeerJS Service
 [Service]
 User=yobi
 Type=simple
-ExecStart=/usr/bin/peerjs --port 9000 --key peerjs --path /
+ExecStart=/usr/bin/peerjs --port 9000 --key peerjs --path / --sslkey /home/yobi/src/nestrischamps/key.pem --sslcert /home/yobi/src/nestrischamps/cert.pem
 StandardOutput=file:/home/yobi/src/nestrischamps/logs/peerjs.log
 Restart=always
 
