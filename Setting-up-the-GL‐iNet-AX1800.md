@@ -1,5 +1,5 @@
 1. Switch on the router and connect your computer to one of the LAN ports
-2. Visit the url [http://http://192.168.8.1/](http://http://192.168.8.1/)
+2. Visit the url [http://192.168.8.1/](http://192.168.8.1/)
 3. Set up a language and admin password (remember it!)
 3. Activate repeater mode in the router and select a wifi network
 ![image](https://github.com/timotheeg/nestrischamps/assets/935223/31487012-1834-4bf8-8f8f-0cf87ab6e3af)
