@@ -62,7 +62,7 @@ sudo npm install peer -g
 
 gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: true,"){print; f=1}' public/views/constants.js
 
-export SESSION_SECRET=$(echo "console.log(require('ulid').ulid())" | node)
+SESSION_SECRET=$(echo "console.log(require('ulid').ulid())" | node)
 
 sudo tee /etc/systemd/system/nestrischamps.service > /dev/null << EOF
 [Unit]
