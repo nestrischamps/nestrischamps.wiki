@@ -36,34 +36,5 @@ git stash
 git checkout local_https
 git reset --hard origin/local_https
 git stash pop
-
-export DB_URL="postgres://nestrischamps:nestrischamps@localhost:5432/nestrischamps?sslmode=disable"
-export SESSION_SECRET=$(echo "console.log(require('ulid').ulid())" | node)
-
-sudo tee /etc/systemd/system/nestrischamps.service > /dev/null << EOF
-[Unit]
-Description=NesTrisChamps Service
-Requires=postgresql.service
-
-[Service]
-User=yobi
-Type=simple
-Environment="DATABASE_URL=${DB_URL}"
-Environment=SESSION_SECRET=${SESSION_SECRET}
-Environment=FF_SAVE_GAME_FRAMES=0
-WorkingDirectory=/home/yobi/src/nestrischamps
-ExecStart=/usr/bin/node /home/yobi/src/nestrischamps/server.js
-StandardOutput=file:/home/yobi/src/nestrischamps/logs/stdouterr.log
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-sudo systemctl daemon-reload
-sudo systemctl restart nestrischamps
-
-sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port 5080
-sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 443 -j REDIRECT --to-port 5443
 ```
 
