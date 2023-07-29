@@ -1,10 +1,15 @@
-First update 2023/07/23:
-
+Update NTC source
 ```bash
 cd src/nestrischamps
 git fetch origin
+git stash
 git checkout local_https
+git reset --hard origin/local_https
+git stash pop
+```
 
+Update peerjs local server
+```bash
 gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: true,"){print; f=1}' public/views/constants.js
 
 
@@ -26,15 +31,5 @@ EOF
 sudo systemctl daemon-reload
 sudo systemctl restart peerjs
 sudo systemctl restart nestrischamps
-```
-
-Second update 
-```bash
-cd src/nestrischamps
-git fetch origin
-git stash
-git checkout local_https
-git reset --hard origin/local_https
-git stash pop
 ```
 
