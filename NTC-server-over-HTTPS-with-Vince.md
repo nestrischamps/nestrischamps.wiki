@@ -12,7 +12,7 @@ Update peerjs local server
 ```bash
 cd ~/src/nestrischamps
 
-gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: true,"){print; f=1}' public/views/constants.js
+gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: false,"){print; f=1}' public/views/constants.js
 
 
 sudo tee /etc/systemd/system/peerjs.service > /dev/null << EOF
@@ -22,7 +22,7 @@ Description=PeerJS Service
 [Service]
 User=yobi
 Type=simple
-ExecStart=/usr/bin/peerjs --port 9000 --key peerjs --path / --sslkey /home/yobi/src/nestrischamps/key.pem --sslcert /home/yobi/src/nestrischamps/cert.pem
+ExecStart=/usr/bin/peerjs --port 9000 --key peerjs --path / 
 StandardOutput=file:/home/yobi/src/nestrischamps/logs/peerjs.log
 Restart=always
 
