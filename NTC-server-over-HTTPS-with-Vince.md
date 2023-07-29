@@ -37,3 +37,10 @@ sudo systemctl restart nestrischamps
 sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port 5080
 ```
 
+Ensures IPtable rules are redirected properly:
+```
+sudo apt install iptables-persistent
+```
+
+
+
