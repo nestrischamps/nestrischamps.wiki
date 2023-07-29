@@ -1,6 +1,6 @@
 Update NTC source
 ```bash
-cd src/nestrischamps
+cd ~/src/nestrischamps
 git fetch origin
 git stash
 git checkout local_https
@@ -10,6 +10,8 @@ git stash pop
 
 Update peerjs local server
 ```bash
+cd ~/src/nestrischamps
+
 gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: true,"){print; f=1}' public/views/constants.js
 
 
