@@ -38,8 +38,10 @@ sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-po
 ```
 
 Ensures IPtable rules are redirected properly:
-```
+```bash 
 sudo apt install iptables-persistent
+
+curl https://download.argon40.com/argon1.sh | bash
 ```
 
 
