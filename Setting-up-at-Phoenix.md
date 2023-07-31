@@ -15,7 +15,7 @@ This page contains the instruction on how to setup the local network for NesTris
     * Select the appropriate webcam
 1. Setup capture station 2, which will capture player 3 and player 4, connect that capture station to the router via ethernet cable
     * connect that capture station to the router via ethernet cable
-    * ensure there are 2 browser profiles (profile for `NTC Player 1`, and profile for `NTC Player 2`)
+    * ensure there are 2 browser profiles (profile for `NTC Player 3`, and profile for `NTC Player 4`)
     * open 2 windows, one for each profile
     * In each window load the URL [http://nestrischamps.local/room/u/player1/producer?disable_half_height=1](http://nestrischamps.local/room/u/player1/producer?disable_half_height=1)
     * Select the appropriate capture device and calibrate
