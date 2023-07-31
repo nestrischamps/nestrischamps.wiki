@@ -24,3 +24,11 @@ This page contains the instruction on how to setup the local network for NesTris
     * connect the broadcast station to the router via ethernet cable
     * in OBS create a browser source to the following URL [http://nestrischamps.local/view/ctwc23/PLAYER1?bg=0](http://nestrischamps.local/view/ctwc23/PLAYER1?bg=0)
     * open a browser window and load the room admin interface [http://nestrischamps.local/room/admin](http://nestrischamps.local/room/admin). Log in as player 1.
+
+
+If a second broadcast station is needed, it will require a different room that can be administered independently from the first. To do that, we will use the room owned by player 2, with the following changes:
+1. the capture computers intending to be connected to the second broadcast station need to load the URL [http://nestrischamps.local/room/u/player2/producer?disable_half_height=1](http://nestrischamps.local/room/u/player2/producer?disable_half_height=1)
+2. The browser source in OBS will need to load the view URL [http://nestrischamps.local/view/ctwc23/PLAYER2?bg=0](http://nestrischamps.local/view/ctwc23/PLAYER2?bg=0)
+3. a new admin room should be loaded, at the same admin URL [http://nestrischamps.local/room/admin](http://nestrischamps.local/room/admin), but by logging in as `player2`
+
+
