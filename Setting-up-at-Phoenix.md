@@ -1,5 +1,7 @@
 This page contains the instruction on how to setup the local network for NesTrisChamps at Phoenix
 
+## Setup
+
 1. position and power on the GL-iNet Ax1800 router
     * Preferably, the router should be close to the broadcast station. Capture stations can be connected to the router via long ethernet cable.
 1. connect a laptop to the router (LAN port) with an ethernet cable
@@ -32,3 +34,13 @@ If a second broadcast station is needed, it will require a different room that c
 3. a new admin room should be loaded, at the same admin URL [http://nestrischamps.local/room/admin](http://nestrischamps.local/room/admin), but by logging in as `player2`
 
 
+## custom image for logos and avatars
+
+On a computer connected to the router (either producer of broadcast), launch Cyberduck and connect to host `nestrischamps.local`, username `yobi`, password `ntc123`, navigate to folder `src > nestrischamps > public`, drop any png or jpeg file you want there (preferrably not too high resolution (500x500 would do).
+
+The images dropped there can be used as images for the curtain logo or the player avatar by setting the url as the filename preceded by a `/`, like `/ctwc_logo.png`.
+
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/bd220de6-2977-4b81-b146-c52700901b5c)
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/aafbb191-ced7-47a6-abe8-4edeafd4f1dc)
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/1697c2d8-1a84-40c6-8313-189eea5e7dd3)
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/36461d80-e0fc-4dd2-8d3d-43ec2d4adba8)
