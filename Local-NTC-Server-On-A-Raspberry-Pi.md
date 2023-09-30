@@ -88,7 +88,7 @@ Requires=postgresql.service
 User=yobi
 Type=simple
 WorkingDirectory=/home/yobi/src/nestrischamps
-ExecStart=/usr/bin/node /home/yobi/src/nestrischamps/server.js
+ExecStart=/usr/bin/node -r dotenv/config /home/yobi/src/nestrischamps/server.js
 StandardOutput=file:/home/yobi/src/nestrischamps/logs/stdouterr.log
 Restart=always
 
