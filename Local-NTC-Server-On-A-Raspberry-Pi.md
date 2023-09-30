@@ -71,9 +71,10 @@ sudo npm install peer -g
 gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: false,"){print; f=1}' public/views/constants.js
 
 SESSION_SECRET=$(echo "console.log(require('ulid').ulid())" | node)
+PORT=5080
 
 tee .env > /dev/null << EOF
-PORT=5080
+PORT=${PORT}
 DATABASE_URL=${DB_URL}
 SESSION_SECRET=${SESSION_SECRET}
 FF_SAVE_GAME_FRAMES=0
@@ -119,7 +120,7 @@ sudo systemctl restart peerjs
 sudo systemctl enable peerjs
 sudo systemctl daemon-reload
 
-sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port 5080
+sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port ${PORT}
 
 sudo apt install -y iptables-persistent
 ```
