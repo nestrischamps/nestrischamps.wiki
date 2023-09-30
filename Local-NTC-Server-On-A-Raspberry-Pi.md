@@ -52,17 +52,23 @@ cd src
 git clone https://github.com/timotheeg/nestrischamps.git
 cd nestrischamps
 mkdir -p logs
-git checkout local_https
-echo "DATABASE_URL=${DB_URL}" > .env
+git checkout main
 
 curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt install -y nodejs
 npm install
 sudo npm install peer -g
 
-gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: true,"){print; f=1}' public/views/constants.js
+gawk -i inplace '/\}/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: false,"){print; f=1}' public/views/constants.js
 
 SESSION_SECRET=$(echo "console.log(require('ulid').ulid())" | node)
+
+tee .env > /dev/null << EOF
+PORT=5080
+DATABASE_URL=${DB_URL}
+SESSION_SECRET=${SESSION_SECRET}
+FF_SAVE_GAME_FRAMES=0
+EOF
 
 sudo tee /etc/systemd/system/nestrischamps.service > /dev/null << EOF
 [Unit]
@@ -72,9 +78,6 @@ Requires=postgresql.service
 [Service]
 User=yobi
 Type=simple
-Environment="DATABASE_URL=${DB_URL}"
-Environment=SESSION_SECRET=${SESSION_SECRET}
-Environment=FF_SAVE_GAME_FRAMES=0
 WorkingDirectory=/home/yobi/src/nestrischamps
 ExecStart=/usr/bin/node /home/yobi/src/nestrischamps/server.js
 StandardOutput=file:/home/yobi/src/nestrischamps/logs/stdouterr.log
@@ -91,7 +94,7 @@ Description=PeerJS Service
 [Service]
 User=yobi
 Type=simple
-ExecStart=/usr/bin/peerjs --port 9000 --key peerjs --path / --sslkey /home/yobi/src/nestrischamps/key.pem --sslcert /home/yobi/src/nestrischamps/cert.pem
+ExecStart=/usr/bin/peerjs --port 9000 --key peerjs --path /
 StandardOutput=file:/home/yobi/src/nestrischamps/logs/peerjs.log
 Restart=always
 
@@ -108,20 +111,9 @@ sudo systemctl enable peerjs
 sudo systemctl daemon-reload
 
 sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port 5080
-sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 443 -j REDIRECT --to-port 5443
 
 sudo apt install -y iptables-persistent
 ```
 
 13. test local server by loading [https://nestrischamps.local/](https://nestrischamps.local/)
-
-
-
-
-
-
-
-
-
-
 
