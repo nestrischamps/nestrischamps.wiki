@@ -124,5 +124,13 @@ sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-po
 sudo apt install -y iptables-persistent
 ```
 
-13. test local server by loading [https://nestrischamps.local/](https://nestrischamps.local/)
+13. Test local server by loading [https://nestrischamps.local/](https://nestrischamps.local/)
+14. Add `nestrischamps.local` as trusted source in chrome by accessing [chrome://flag](chrome://flags/#unsafely-treat-insecure-origin-as-secure), and activating `Insecure origins treated as secure` like so:
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/2d730a21-c9b3-4288-b2b3-c9faf0597f27)
+string top copy:
+```
+http://nestrischamps.local,http://nestrischamps.local:9000
+```
+
+
 
