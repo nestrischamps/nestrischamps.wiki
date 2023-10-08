@@ -3,7 +3,7 @@ Preparing a RaspBerry Pi NesTrisChamps server for local setup
 Instructions should work for mac, and possibly linux
 
 
-1. Get a 32GB SD card
+1. Get a SD card (capacity >= 32GB)
 2. Install Raspberry Pi OS by downloading the Raspberry Pi imager [here](https://www.raspberrypi.com/software/)
 ![image](https://github.com/timotheeg/nestrischamps/assets/935223/9a597986-b1f6-42ac-8b86-9c8246efd11a)
 ![image](https://github.com/timotheeg/nestrischamps/assets/935223/05320459-10ee-43c4-b569-dd9a020ec8b0)
