@@ -78,7 +78,7 @@ tee .env > /dev/null << EOF
 PORT=${PORT}
 DATABASE_URL=${DB_URL}
 SESSION_SECRET=${SESSION_SECRET}
-FF_SAVE_GAME_FRAMES=0
+FF_SAVE_GAME_FRAMES=1
 EOF
 
 sudo tee /etc/systemd/system/nestrischamps.service > /dev/null << EOF
