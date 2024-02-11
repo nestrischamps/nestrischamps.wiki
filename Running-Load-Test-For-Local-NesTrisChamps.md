@@ -1,9 +1,9 @@
 1. Install a fresh local NTC server (follow [this guide](https://github.com/timotheeg/nestrischamps/wiki/Local-NTC-Server-On-A-Raspberry-Pi) to install on a raspberry PI)
 2. Open 4 independent windows each loading the `battleroyale` layout with the following 4 URLs:
-* http://nestrischamps.local/view/battleroyale/PLAYER1
-* http://nestrischamps.local/view/battleroyale/PLAYER2
-* http://nestrischamps.local/view/battleroyale/PLAYER3
-* http://nestrischamps.local/view/battleroyale/PLAYER4
+* http://nestrischamps.local/view/battleroyale/PLAYER1?bg=0
+* http://nestrischamps.local/view/battleroyale/PLAYER2?bg=0
+* http://nestrischamps.local/view/battleroyale/PLAYER3?bg=0
+* http://nestrischamps.local/view/battleroyale/PLAYER4?bg=0
 3. On an other computer on the same network (preferably linux or OSX), checkout the nestrischamps source code from github, and install `nodejs` and run `npm install`
 4. At a terminal, enter the scripts folder commands:
 ```bash
