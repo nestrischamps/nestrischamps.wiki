@@ -4,17 +4,20 @@
 * http://nestrischamps.local/view/battleroyale/PLAYER2
 * http://nestrischamps.local/view/battleroyale/PLAYER3
 * http://nestrischamps.local/view/battleroyale/PLAYER4
-3. On an other computer on the same network (preferably linux or OSX), checkout the nestrischamps source code from github, and install nodejs
-4. enter these commands:
+3. On an other computer on the same network (preferably linux or OSX), checkout the nestrischamps source code from github, and install `nodejs` and run `npm install`
+4. At a terminal, enter the scripts folder commands:
 ```bash
 cd scripts
+```
+5. Run this command to start the load test:
+```bash
 node --dns-result-order=ipv4first load_test_ntc_server.js nestrischamps.local
 ```
 
 You should see the 4 window receiving game data from 32 concurrent players.
 ![image](https://github.com/timotheeg/nestrischamps/assets/935223/255a8938-7d49-4feb-ae72-f8a0a924689f)
 
-5. ssh into the Raspberry Pi
+5. IN another terminal, ssh into the Raspberry Pi
 ```bash
 ssh yobi@nestrischamps.local
 ```
