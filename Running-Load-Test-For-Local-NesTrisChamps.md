@@ -1,24 +1,27 @@
 1. Install a fresh local NTC server (follow [this guide](https://github.com/timotheeg/nestrischamps/wiki/Local-NTC-Server-On-A-Raspberry-Pi) to install on a raspberry PI)
 2. Open 4 independent windows each loading the `battleroyale` layout with the following 4 URLs:
-* http://nestrischamps.local:5000/view/battleroyale/PLAYER1
-* http://nestrischamps.local:5000/view/battleroyale/PLAYER2
-* http://nestrischamps.local:5000/view/battleroyale/PLAYER3
-* http://nestrischamps.local:5000/view/battleroyale/PLAYER4
-3. ssh into the NesTrisChamps server
-```bash
-ssh yobi@nestrischamps.local
-```
+* http://nestrischamps.local/view/battleroyale/PLAYER1
+* http://nestrischamps.local/view/battleroyale/PLAYER2
+* http://nestrischamps.local/view/battleroyale/PLAYER3
+* http://nestrischamps.local/view/battleroyale/PLAYER4
+3. On an other computer on the same network (preferably linux or OSX), checkout the nestrischamps source code from github, and install nodejs
 4. enter these commands:
 ```bash
-cd src/nestrischamps/scripts
-source ../.env
-export DATABASE_URL
-export IP=$(/sbin/ifconfig eth0 | grep 'inet 192' | awk '{print $2}')
-node load_test_ntc_server.js ${IP}:5000 
+cd scripts
+node --dns-result-order=ipv4first load_test_ntc_server.js nestrischamps.local
 ```
-The load test will run on the server itself, note that if you have installed NesTrisChamps somewhere else on the network, you can run the load test from there.
 
 You should see the 4 window receiving game data from 32 concurrent players.
 ![image](https://github.com/timotheeg/nestrischamps/assets/935223/255a8938-7d49-4feb-ae72-f8a0a924689f)
 
-
+5. ssh into the Raspberry Pi
+```bash
+ssh yobi@nestrischamps.local
+```
+6. run `htop` to monitor the server load.
+![image](https://github.com/timotheeg/nestrischamps/assets/935223/26d87963-8b30-4546-bbbb-0c759648a319)
+7. You can also run the following commands to read the temperature of the GPU and the CPU:
+```bash
+vcgencmd measure_temp # measures GPU temp
+cat /sys/class/thermal/thermal_zone0/temp # shows CPU temp in milli-degrees
+```
