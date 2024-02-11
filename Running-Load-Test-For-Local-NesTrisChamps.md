@@ -28,3 +28,9 @@ ssh yobi@nestrischamps.local
 vcgencmd measure_temp # measures GPU temp
 cat /sys/class/thermal/thermal_zone0/temp # shows CPU temp in milli-degrees
 ```
+Testing on a Raspberry Pi 3B v1.2, after 4 hours of test, I could see the output of these 2 commands to be:
+```bash
+temp=49.9'C
+50464
+```
+These temperature for the GPU and PCU are acceptable for a consistent level of performance. The rPi had passive cooling heat syncs in place.
