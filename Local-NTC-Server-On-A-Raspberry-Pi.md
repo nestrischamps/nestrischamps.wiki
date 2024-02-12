@@ -118,6 +118,8 @@ EOF
 sudo tee /etc/systemd/system/coturn.service > /dev/null << EOF
 [Unit]
 Description=coTURN service
+After=systemd-networkd-wait-online.service
+Wants=systemd-networkd-wait-online.service
 
 [Service]
 User=yobi
@@ -133,7 +135,7 @@ EOF
 
 sudo systemctl daemon-reload
 
-systemctl enable \
+sudo systemctl enable \
   systemd-networkd.service \
   systemd-networkd-wait-online.service \
   postgresql \
