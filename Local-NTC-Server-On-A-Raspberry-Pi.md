@@ -32,7 +32,7 @@ Instructions should work for mac, and possibly linux
 ssh yobi@nestrischamps.local
 ```
 
-11. set up NesTrisChamps on the server by executing the following commands to install ZSH
+11. set up NesTrisChamps on the server by executing the following commands to install ZSH. Note1: can take a long time.Note2: Select `yes` if/when prompted.
 ```bash
 sudo apt update
 sudo apt upgrade -y
