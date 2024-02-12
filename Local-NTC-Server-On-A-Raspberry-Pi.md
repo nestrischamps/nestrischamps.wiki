@@ -36,7 +36,7 @@ ssh yobi@nestrischamps.local
 ```bash
 sudo apt update
 sudo apt upgrade -y
-sudo apt install -y git build-essential vim zsh gawk postgresql
+sudo apt install -y git build-essential vim zsh gawk postgresql coturn
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
@@ -55,6 +55,8 @@ cd nestrischamps
 mkdir -p logs
 git checkout main
 
+cat setup/db.sql | psql "${DB_URL}"
+
 sudo apt-get install -y ca-certificates curl gnupg
 sudo mkdir -p /etc/apt/keyrings
 curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
@@ -69,7 +71,7 @@ sudo apt install -y nodejs
 npm install
 sudo npm install peer -g
 
-gawk -i inplace '/\};/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: false,"){print; f=1}' public/views/constants.js
+gawk -i inplace '/\};/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: false,\n  config: {\n    iceServers: [\n      { url: \\'stun:nestrischamps.local:3478\\' }\n    ]\n  }"){print; f=1}' public/views/constants.js
 
 SESSION_SECRET=$(echo "console.log(require('ulid').ulid())" | node)
 PORT=5080
