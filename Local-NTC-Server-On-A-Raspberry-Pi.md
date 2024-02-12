@@ -69,7 +69,7 @@ sudo apt install -y nodejs
 npm install
 sudo npm install peer -g
 
-gawk -i inplace '/\};/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: false,\n  config: {\n    iceServers: [\n      { url: \\'stun:nestrischamps.local:3478\\' }\n    ]\n  }"){print; f=1}' public/views/constants.js
+gawk -i inplace '/\};/{f=0} !f; sub( /export const peerServerOptions = \{/, "  host: \047nestrischamps.local\047,\n  path: \047/\047,\n  port: 9000,\n  secure: false,\n  config: {\n    iceServers: [\n      { url: \047stun:nestrischamps.local:3478\047 }\n    ]\n  }"){print; f=1}' public/views/constants.js
 
 SESSION_SECRET=$(echo "console.log(require('ulid').ulid())" | node)
 PORT=5080
