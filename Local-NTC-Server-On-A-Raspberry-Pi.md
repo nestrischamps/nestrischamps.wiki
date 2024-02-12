@@ -46,8 +46,6 @@ echo "CREATE USER nestrischamps with encrypted password 'nestrischamps'; CREATE 
 
 DB_URL="postgres://nestrischamps:nestrischamps@localhost:5432/nestrischamps?sslmode=disable"
 
-curl -q "https://raw.githubusercontent.com/timotheeg/nestrischamps/main/setup/db.sql" | psql "${DB_URL}"
-
 mkdir -p src
 cd src
 git clone https://github.com/timotheeg/nestrischamps.git
