@@ -133,6 +133,8 @@ WantedBy=multi-user.target
 After=
 EOF
 
+sudo sed -i -E -e '/ExecStart/s/( --operational-state=routable)*$/ --operational-state=routable/' /lib/systemd/system/systemd-networkd-wait-online.service
+
 sudo systemctl daemon-reload
 
 sudo systemctl enable \
