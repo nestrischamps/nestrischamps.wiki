@@ -128,18 +128,23 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
+After=
 EOF
 
 sudo systemctl daemon-reload
-sudo systemctl enable postgresql
-sudo systemctl restart nestrischamps
-sudo systemctl enable nestrischamps
-sudo systemctl restart peerjs
-sudo systemctl enable peerjs
-sudo systemctl restart coturn
-sudo systemctl enable coturn
+
+systemctl enable \
+  systemd-networkd.service \
+  systemd-networkd-wait-online.service \
+  postgresql \
+  nestrischamps \
+  peerjs \
+  coturn
 
 sudo systemctl daemon-reload
+sudo systemctl restart nestrischamps
+sudo systemctl restart peerjs
+sudo systemctl restart coturn
 
 sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port ${PORT}
 
