@@ -115,12 +115,30 @@ Restart=always
 WantedBy=multi-user.target
 EOF
 
+sudo tee /etc/systemd/system/coturn.service > /dev/null << EOF
+[Unit]
+Description=coTURN service
+
+[Service]
+User=yobi
+Type=simple
+ExecStart=/usr/bin/turnserver --log-file stdout
+StandardOutput=file:/home/yobi/src/nestrischamps/logs/coturn.log
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
 sudo systemctl daemon-reload
 sudo systemctl enable postgresql
 sudo systemctl restart nestrischamps
 sudo systemctl enable nestrischamps
 sudo systemctl restart peerjs
 sudo systemctl enable peerjs
+sudo systemctl restart coturn
+sudo systemctl enable coturn
+
 sudo systemctl daemon-reload
 
 sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port ${PORT}
