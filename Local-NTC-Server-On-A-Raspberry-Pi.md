@@ -36,7 +36,7 @@ ssh yobi@nestrischamps.local
 ```bash
 sudo apt update
 sudo apt upgrade -y
-sudo apt install -y git build-essential vim zsh gawk postgresql coturn
+sudo apt install -y git build-essential vim zsh gawk postgresql iptables coturn
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
