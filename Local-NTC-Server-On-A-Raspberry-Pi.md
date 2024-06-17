@@ -47,7 +47,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/timotheeg/nestrischamps/
 
 9. Launch OBS at the command line by providing the server fingerprint
 ```bash 
-OBS --ignore-certificate-errors-spki-list=FINGERPRINT"
+OBS --ignore-certificate-errors-spki-list=FINGERPRINT
 ```
 (replace `FINGERPRINT` by the value you got from the script)
 
