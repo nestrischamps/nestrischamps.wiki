@@ -34,7 +34,7 @@ npm install
 
 SESSION_SECRET=$(echo "console.log(require('ulid').ulid())" | node)
 
-tee .env > dev/null << EOF
+tee .env > /dev/null << EOF
 DATABASE_URL=${DB_URL}
 SESSION_SECRET=${SESSION_SECRET}
 FF_SAVE_GAME_FRAMES=0
