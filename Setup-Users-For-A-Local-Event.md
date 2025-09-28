@@ -38,7 +38,7 @@ The spreadsheet must retain its structure, with the columns and data type shown 
 1. Age: integer
 1. Profession: string
 1. Achievements: string
-1. # of Max: integer
+1. Num of Maxes: integer
 1. Playstyle: `roll|tap|das|hybrid`
 1. 18 PB: integer
 1. 19 PB: integer
