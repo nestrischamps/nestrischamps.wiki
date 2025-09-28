@@ -107,8 +107,8 @@ The space the content will take is dependent of the content itself, and so shoul
 1. Check `Show Profile Card: Match 0`
 1. Then follow these steps precisely:
     i. open the drop-down list for the player selection with your mouse
-    i. select a player from thelist with your mouse, and **DONT CLICK ANYTHING ELSE** => that will select the player, AND leave the drop-down list focused
-    i. because the drop-down is focused, use the arrow-up and arrow-down keys on your keyboard to select other players
+    i. select a player from the list with your mouse, and **DONT CLICK ANYTHING ELSE** => that will select the player, AND leave the drop-down list focused
+    i. because the drop-down is focused, use the arrow-up and arrow-down keys **ON YOUR KEYBOARD** to select other players
     i. that will automatically refresh the profile card being shown to load the next player in the renderer
 1. If a card for a player has text overflow, edit the text in the spreadsheet to reduce content
     * Note that google caches the published sheet for a while, so that, and the interval refresh in NTC, means the new edited content will only be available a few seconds / minutes later.
