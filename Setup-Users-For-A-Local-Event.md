@@ -50,7 +50,7 @@ The spreadsheet must retain its structure, with the columns and data type shown 
 1. **Interests4**: string
 
 
-## Publishing spreadsheet as CSV as CSV
+## Publishing spreadsheet as public CSV
 
 When the spreadsheet is ready, you need to publish as a public CSV URL to do that, follows the steps below:
 
@@ -85,7 +85,9 @@ Once that is done, restart the NTC server.
 
 NTC will fetch the data and populate the database.
 
-⚠️**WARNING**⚠️: On restart, the DB of existing users will be wiped clean.
+⚠️**WARNING**⚠️
+On restart, the DB of existing users will be wiped clean.
+⚠️**WARNING**⚠️
 
 
 
