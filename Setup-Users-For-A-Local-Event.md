@@ -54,8 +54,6 @@ The spreadsheet must retain its structure, with the columns and data type shown 
 
 When the spreadsheet is ready, you need to publish as a public CSV URL to do that, follows the steps below:
 
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/bcd71720-9fd5-4f0d-b893-5869dc5bdfd0" />
-
 <img width="896" alt="image" src="https://github.com/user-attachments/assets/7f6632f3-6e68-4caa-b591-1cb2ade2de3b" />
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/60a8f626-654a-4531-959f-577e5a61971d" />
@@ -97,49 +95,26 @@ Because the font of the profile card is not monospaced, NTC cannot provide a "ma
 
 The space the content will take is dependent of the content itself, and so should be verified manually. Thankfully, there is a simple procedure to do that.
 
-Follow these steps:
+### Initial setup
 
+1. Open the renderer `ctwc23` for the player whom you are controlling the event with (e.g. `player1`), and lock the match display to `0` with `?match=0`
+    `http://nestrischamps.local/view/ctwc23/PLAYER1?bg=2&match=0`
+1. Have a user connected to the match room via the producer page
+1. Open the admin page: http://nestrischamps.local/room/admin
+1. In the admin page select the user for player 1
+1. Check `Show Profile Card: Match 0`
+1. Then follow these steps precisely:
+    i. open the drop-down list for the player selection with your mouse
+    i. use your keyboard to select the first player
+    i. hit enter => that will select the player, AND leave the drop-down list focused
+    i. because the drop-down is focused, use the arrow-up and arrow-down keys to select the next player.
+    i. that will automatically refresh the profile card being shown to load the next player
+1. If a card for a player has text overflow, edit the text in the spreadsheet to reduce content
+    * Note that google caches the published page for a while, so that and the interval refresh in NTC means the new edited content will only be available after a few seconds / minutes.
+    * As a process, review multiple player cards sequentially, and make best-guess edits as needed
+    * Wait a few minutes to allow refresh time, and then review the player cards again to verify they now look good.
 
+### Player seeds
 
-
-
-
-1. Download the latest code from the repo
-2. Make a copy of this spreadsheet: https://docs.google.com/spreadsheets/d/13ylAk77UR_5V3zyVxpAlYFiHtouKiIoQu9DVOcyTibM/edit#gid=0
-3. fill it with the users who are attending your IRL event. They don't need to have a twitch login, you can leave that blank. dob is nice to have to display the age
-4. Prepare the spreadsheet for CSV export, and copy the csv url
-6. set up the DB URL
-```bash
-source ../.env
-export DATABASE_URL
-![image](https://github.com/timotheeg/nestrischamps/assets/935223/adb7d00f-682e-4980-99ed-fb71635497aa)
-![image](https://github.com/timotheeg/nestrischamps/assets/935223/84e4d035-34fe-45ab-abc3-88a02e35d776)
-
-5. Open a terminal and ssh into the NesTrisChamps server, navigate to nestrischamps's script folder:
-```bash
-ssh yobi@nestrischamps.local
-cd src/nestrischamps/scripts
-```
-6. set up the DB URL
-```bash
-source ../.env
-export DATABASE_URL
-```
-7. download the csv file
-```bash
-curl -L CSV_URL > users.csv
-```
-8. run the user script to populate all the users
-```bash
-node insert_local_users.js users.csv 
-```
-9. go the admin page for your user http://nestrischamps.local:5000/room/admin, you can now select a user in the secondary drop down. Selecting a user will populate the name, country, avatar, and set up the profile card
-![image](https://github.com/timotheeg/nestrischamps/assets/935223/fb4dc0e7-8ff2-49ac-aeaf-be311a503886)
-![image](https://github.com/timotheeg/nestrischamps/assets/935223/9709f1d1-6f84-4cf2-93f2-11ffd026dcf5)
-![image](https://github.com/timotheeg/nestrischamps/assets/935223/af6e9860-0b14-4506-8a10-03868920d02a)
-
-
-
-
-
+After qualifications are complete, and players have received their seed, edit the google sheet to add the seed, and the data will be imported into the database as above.
 
