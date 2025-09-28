@@ -105,14 +105,18 @@ The space the content will take is dependent of the content itself, and so shoul
 1. Check `Show Profile Card: Match 0`
 1. Then follow these steps precisely:
     i. open the drop-down list for the player selection with your mouse
-    i. use your keyboard to select the first player
-    i. hit enter => that will select the player, AND leave the drop-down list focused
-    i. because the drop-down is focused, use the arrow-up and arrow-down keys to select the next player.
-    i. that will automatically refresh the profile card being shown to load the next player
+    i. select a player from thelist with your mouse, and **DONT CLICK ANYTHING ELSE** => that will select the player, AND leave the drop-down list focused
+    i. because the drop-down is focused, use the arrow-up and arrow-down keys on your keyboard to select other players
+    i. that will automatically refresh the profile card being shown to load the next player in the renderer
 1. If a card for a player has text overflow, edit the text in the spreadsheet to reduce content
-    * Note that google caches the published page for a while, so that and the interval refresh in NTC means the new edited content will only be available after a few seconds / minutes.
+    * Note that google caches the published sheet for a while, so that, and the interval refresh in NTC, means the new edited content will only be available a few seconds / minutes later.
     * As a process, review multiple player cards sequentially, and make best-guess edits as needed
-    * Wait a few minutes to allow refresh time, and then review the player cards again to verify they now look good.
+    * Wait a few minutes to allow refresh time, and then review the player cards again to verify they now look good
+
+<img width="896" alt="image" src="https://github.com/user-attachments/assets/f32fa4c6-92c4-4cad-b39e-06eba81cac6b" />
+<br />
+<img width="896" alt="image" src="https://github.com/user-attachments/assets/fac52645-864c-4bff-9c28-143f83505e65" />
+
 
 ### Player seeds
 
