@@ -3,7 +3,7 @@ When Using NesTrisChamps in competition, NTC provides from the admin page, the a
 
 Name and Country are just 2 attributes of the players however. Another when qualifiers are over is the player seed. And others yet can be the player PBs, playstyles, number of maxouts, interests, rivals, etc. Basically information which can be displayed in profile cards.
 
-<img width="1694" height="1078" alt="image" src="https://github.com/user-attachments/assets/c6a56273-108e-4616-adbd-0ae942d14da2" />
+<img width="564" alt="image" src="https://github.com/user-attachments/assets/c6a56273-108e-4616-adbd-0ae942d14da2" />
 
 For local events, NesTrisChamps provides a way to select a player, so the player information are automatically populated on selection, and so the NTC operators don't need to remember the seed, or stress over the exact spelling of player names, aliases, or twitch profiles.
 
