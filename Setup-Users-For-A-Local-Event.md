@@ -70,7 +70,35 @@ Then copy the URL provided.
 
 ## Setting up NTC server
 
+In the NTC server, edit the file `.env` which seats at the root of the server, and add the following 3 variables:
+
+```bash
+LOCAL_USERS_ALLOW_IMPORT=1
+LOCAL_USERS_REFRESH=60
+LOCAL_USERS_CSV_URL=<CSV_URL_GOES_HERE>
+```
+
+where
+* `LOCAL_USERS_ALLOW_IMPORT=1` activates loading player data
+* `LOCAL_USERS_REFRESH=60` indicates the sheet should be should be refreshed every 60 seconds to check for new content
+* `LOCAL_USERS_CSV_URL` should be set to the URL you copied above
+
+Once that is done, restart the NTC server. 
+
+NTC will fetch the data and populate the database.
+
+⚠️**WARNING**⚠️: On restart, the DB of existing users will be wiped clean.
+
+
+
 ## Quality control on player cards
+
+Because the font of the profile card is not monospaced, NTC cannot provide a "max number of characters allowed" for each data field.
+
+The space the content will take is dependent of the content itself, and so should be verified manually. Thankfully, there is a simple procedure to do that.
+
+Follow these steps:
+
 
 
 
