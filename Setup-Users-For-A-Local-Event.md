@@ -29,25 +29,25 @@ For NTC to be able to import the data, the spreadsheet needs to follow a strict 
 Make a copy of [this spreadsheet](https://docs.google.com/spreadsheets/d/1IMLp8yAkqAZUWCFGE_gXwZx-sRjwyHDT3LFy0SdqjzA/edit?usp=sharing) into your own google account. 
 
 The spreadsheet must retain its structure, with the columns and data type shown below:
-1. Seed: integer
-1. display_name: string max length 10
-1. full_name: longer name, to be displayed on top of the profile card
-1. Twitch Stream: twitch username (e.g. `gwafey` to match the url: `https://www.twitch.tv/gwafey`)
-1. Country Code: 2-letters uppercase country codes matching [ISO-3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes)
-1. State Code: 2-letters state code (typically only for US)
-1. Age: integer
-1. Profession: string
-1. Achievements: string
-1. Num of Maxes: integer
-1. Playstyle: `roll|tap|das|hybrid`
-1. 18 PB: integer
-1. 19 PB: integer
-1. 29 PB: integer
-1. Rival: string
-1. Interests1: string
-1. Interests2: string
-1. Interests3: string
-1. Interests4: string
+1. ****Seed****: integer
+1. **Display_name**: string max length 10
+1. **Full_name**: longer name, to be displayed on top of the profile card
+1. **Twitch**: twitch username (e.g. `gwafey` to match the url: `https://www.twitch.tv/gwafey`)
+1. **Country Code**: 2-letters uppercase country codes matching [ISO-3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes)
+1. **State Code**: 2-letters state code (typically only for US)
+1. **Age**: integer
+1. **Profession**: string
+1. **Achievements**: string
+1. **Num of Maxouts**: integer
+1. **Playstyle**: One of`roll|tap|das|hybrid`
+1. **18 PB**: integer
+1. **19 PB**: integer
+1. **29 PB**: integer
+1. **Rival**: string
+1. **Interests1**: string
+1. **Interests2**: string
+1. **Interests3**: string
+1. **Interests4**: string
 
 
 ## Publishing spreadsheet as CSV as CSV
