@@ -1,3 +1,16 @@
+## Context
+When Using NesTrisChamps in competition, NTC provides from the admin page, the ability to set the player name and country, which are then displayed in the renderer.
+
+Name and Country are just 2 attributes of the players however. Another when qualifiers are over is the player seed. And others yet can be the player PBs, playstyles, number of maxouts, interests, rivals, etc. Basically information which can be displayed in profile cards.
+
+<img width="1694" height="1078" alt="image" src="https://github.com/user-attachments/assets/c6a56273-108e-4616-adbd-0ae942d14da2" />
+
+For local events, NesTrisChamps provides a way to select a player, so the player information are automatically populated on selection, and so the NTC operators don't need to remember the seed, or stress over the exact spelling of player names, aliases, or twitch profiles.
+
+This guide is an explainer on how to set that up, prepare the player data into the Database, verifying everything looks good, and activate the auto-refresh.
+
+## How-To
+
 1. Download the latest code from the repo
 2. Make a copy of this spreadsheet: https://docs.google.com/spreadsheets/d/13ylAk77UR_5V3zyVxpAlYFiHtouKiIoQu9DVOcyTibM/edit#gid=0
 3. fill it with the users who are attending your IRL event. They don't need to have a twitch login, you can leave that blank. dob is nice to have to display the age
