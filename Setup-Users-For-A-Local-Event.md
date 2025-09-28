@@ -55,13 +55,13 @@ The spreadsheet must retain its structure, with the columns and data type shown 
 When the spreadsheet is ready, you need to publish as a public CSV URL to do that, follows the steps below:
 
 <img width="896" alt="image" src="https://github.com/user-attachments/assets/7f6632f3-6e68-4caa-b591-1cb2ade2de3b" />
-
+<br />
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/60a8f626-654a-4531-959f-577e5a61971d" />
-
+<br />
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/8ccef17e-d109-4fa5-8e3a-b789bb2241d6" />
-
+<br />
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/ccdcaffe-5bf4-49ed-b4cb-82c770408640" />
-
+<br />
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/518ddc26-6a3e-42b0-a22e-8f3a6d99f540" />
 
 Then copy the URL provided.
